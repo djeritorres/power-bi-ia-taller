@@ -21,7 +21,7 @@ header{position:fixed;top:0;left:0;right:0;padding:22px 44px 0;z-index:10}
 .logo svg{width:20px;height:20px}
 .brand b{display:block;font-size:17px;font-weight:600}
 .brand small{color:var(--mute);font-size:12px}
-nav{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+nav{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
 .tab{display:flex;align-items:center;gap:12px;padding:11px 16px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.025);cursor:pointer;color:var(--mute);transition:.25s}
 .tab .n{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--mute);display:grid;place-items:center;font-size:11px;font-weight:700;flex:none}
 .tab b{display:block;font-size:14px;font-weight:600}
@@ -145,6 +145,39 @@ ul.pts li.sub{margin-bottom:2px}
 .btn.on{fill:var(--gold);stroke:var(--gold)}
 .bt{fill:#e7e8ee;font-size:11.5px;font-family:inherit;font-weight:600}
 .bt.on{fill:#14151a}
+/* quiz */
+.quiz{max-width:980px}
+.quiz .qhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;gap:18px}
+.quiz .qcount{color:var(--mute);font-size:14px;font-weight:700;letter-spacing:.04em;white-space:nowrap}
+.quiz .qbar{flex:1;height:6px;background:var(--line);border-radius:99px;overflow:hidden}
+.quiz .qbar i{display:block;height:100%;background:var(--gold);border-radius:99px;transition:width .35s}
+.quiz .qtext{font-size:clamp(19px,2.1vw,27px);font-weight:700;line-height:1.3;margin-bottom:24px;max-width:860px}
+.quiz .opts{display:grid;gap:13px;max-width:760px}
+.qopt{display:flex;align-items:center;gap:16px;text-align:left;font:inherit;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;cursor:pointer;transition:.2s}
+.qopt:hover:not(:disabled){border-color:var(--gold);background:var(--gold-dim)}
+.qopt .ql{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--mute);display:grid;place-items:center;font-size:13px;font-weight:800;flex:none;color:var(--mute)}
+.qopt span.qtxt{font-size:16.5px;line-height:1.4}
+.qopt.picked{border-color:var(--gold);background:var(--gold-dim)}
+.qopt.picked .ql{border-color:var(--gold);background:var(--gold);color:#14151a}
+.qopt.correct{border-color:#6fd6a3;background:rgba(111,214,163,.14)}
+.qopt.correct .ql{border-color:#6fd6a3;background:#6fd6a3;color:#14151a}
+.qopt.wrong{border-color:#ff8a5b;background:rgba(255,138,91,.14)}
+.qopt.wrong .ql{border-color:#ff8a5b;background:#ff8a5b;color:#14151a}
+.qopt:disabled{cursor:default}
+.qnav{margin-top:26px;display:flex;align-items:center;gap:12px}
+.qprev,.qnext{display:none;align-items:center;gap:8px;font:inherit;font-weight:700;font-size:15px;border-radius:12px;padding:13px 26px;cursor:pointer}
+.qprev{color:var(--text);background:transparent;border:1px solid var(--line)}
+.qprev:hover{border-color:var(--gold)}
+.qprev.show{display:inline-flex}
+.qnext{color:#14151a;background:var(--gold);border:none}
+.qnext.show{display:inline-flex}
+.qresult{text-align:center;max-width:720px;margin:10px auto 0}
+.qresult .score{font-size:clamp(60px,9vw,100px);font-weight:800;color:var(--gold);line-height:1}
+.qresult .outof{color:var(--mute);font-size:19px;margin-bottom:8px}
+.qresult .msg{font-size:clamp(16px,1.7vw,21px);line-height:1.5;margin:16px 0 26px;padding:18px 24px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.qretry{font:inherit;font-weight:700;font-size:15px;color:var(--text);background:transparent;border:1.5px solid var(--line);border-radius:12px;padding:12px 24px;cursor:pointer}
+.qretry:hover{border-color:var(--gold);color:var(--gold)}
+@media(max-height:660px){.quiz .qtext{font-size:18px;margin-bottom:14px}.qopt{padding:11px 16px}.qopt .qtxt{font-size:14.5px}.qnext{margin-top:14px}}
 </style>
 </head>
 <body>
@@ -503,20 +536,28 @@ ul.pts li.sub{margin-bottom:2px}
   <p class="step" style="margin-top:26px"><a class="home next" href="02_lo_que_necesitamos.html" style="margin-left:0;font-size:17px;padding:12px 22px">Siguiente: Lo que necesitamos →</a></p>
 </section>
 
-<section class="slide" data-sec="4">
+<!-- ============ 05 EVALUACIÓN ============ -->
+<section class="slide" data-sec="4" id="evalSlide">
+  <div class="eyebrow">Evaluación rápida</div>
+  <h2 style="margin-bottom:10px">Pon a prueba <em>lo aprendido</em></h2>
+  <p class="lead" style="margin:0 0 10px">10 preguntas de opción múltiple · 2 puntos cada una · puntuación sobre 20.</p>
+  <div class="quiz" id="quiz"><div class="qview" id="qview"></div></div>
+</section>
+
+<section class="slide" data-sec="5">
   <div class="eyebrow">Referencias · 1 de 3</div>
   <h2 style="font-size:34px;margin-bottom:18px">Fuentes: .pbix, TMSL, TOM y XMLA</h2>
   <div class="srcgrid"><div><div class="grp"><h3>.pbix y DataModel</h3><ul><li>DataModel es una copia ABF de Analysis Services: <a href="https://www.powershellgallery.com/packages/Show-PowerPivotModel/1.0.0/Content/Show-PowerPivotModel.ps1" target="_blank" rel="noopener">PowerShell Gallery · Show-PowerPivotModel</a> <span class="c">(comunidad)</span></li><li>DataModel con compresión XPress9; el .pbit trae DataModelSchema: <a href="https://community.fabric.microsoft.com/t5/Desktop/How-to-decompress-DataModel-from-PBIX-file/m-p/524615" target="_blank" rel="noopener">Fabric Community · decompress DataModel</a> <span class="c">(comunidad)</span></li></ul></div><div class="grp"><h3>TMSL</h3><ul><li>Lenguaje JSON que viaja por XMLA: <a href="https://learn.microsoft.com/analysis-services/tmsl/tabular-model-scripting-language-tmsl-reference" target="_blank" rel="noopener">TMSL reference</a></li></ul></div><div class="grp"><h3>TOM</h3><ul><li>Usa XMLA; <code>SaveChanges</code> envía solo lo cambiado: <a href="https://learn.microsoft.com/analysis-services/tom/introduction-to-the-tabular-object-model-tom-in-analysis-services-amo" target="_blank" rel="noopener">Tabular Object Model</a></li></ul></div></div><div><div class="grp"><h3>XMLA y motor local de Desktop</h3><ul><li>Protocolo; TMSL y ASSL por Execute: <a href="https://learn.microsoft.com/analysis-services/xmla/xml-for-analysis-xmla-reference" target="_blank" rel="noopener">XMLA reference</a></li><li>Motor local y herramientas externas: <a href="https://learn.microsoft.com/power-bi/transform-model/desktop-external-tools" target="_blank" rel="noopener">External tools in Power BI Desktop</a></li><li>XMLA local en Desktop (Tabular Editor): <a href="https://tabulareditor.com/blog/the-xmla-endpoint-for-power-bi-how-it-works-and-how-to-use-it" target="_blank" rel="noopener">tabulareditor.com · XMLA endpoint</a> <span class="c">(comunidad)</span></li></ul></div></div></div>
   <div class="cap" style="display:block;margin-top:10px">Las fuentes marcadas “comunidad” no son documentación oficial de Microsoft.</div>
 </section>
 
-<section class="slide" data-sec="4">
+<section class="slide" data-sec="5">
   <div class="eyebrow">Referencias · 2 de 3</div>
   <h2 style="font-size:34px;margin-bottom:18px">Fuentes: TMDL, PBIP y PBIR</h2>
   <div class="srcgrid"><div><div class="grp"><h3>TMDL</h3><ul><li>Anuncio TMDL (preview): <a href="https://powerbi.microsoft.com/blog/announcing-public-preview-of-the-tabular-model-definition-language-tmdl" target="_blank" rel="noopener">powerbi.microsoft.com/blog/announcing-public-preview-of-the-tabular-model-definition-language-tmdl</a></li><li>TMDL GA: <a href="https://powerbi.microsoft.com/blog/announcing-general-availability-of-tabular-model-definition-language-tmdl" target="_blank" rel="noopener">powerbi.microsoft.com/blog/announcing-general-availability-of-tabular-model-definition-language-tmdl</a></li><li>TMDL view GA: <a href="https://powerbi.microsoft.com/blog/tmdl-view-generally-available" target="_blank" rel="noopener">powerbi.microsoft.com/blog/tmdl-view-generally-available</a></li><li>TMDL + VS Code (powerbi.tips, ep. 424)</li><li>Sintaxis y ejemplos: <a href="https://learn.microsoft.com/analysis-services/tmdl/tmdl-overview" target="_blank" rel="noopener">TMDL overview</a></li><li>Vista TMDL en Power BI Desktop: <a href="https://learn.microsoft.com/power-bi/transform-model/desktop-tmdl-view" target="_blank" rel="noopener">Work with TMDL view</a></li><li>Tabla calculada en TMDL (<code>partition … = calculated</code>): <a href="https://community.fabric.microsoft.com/t5/TMDL-Gallery/3-quot-Measure-Tables-quot-With-Icons/m-p/4800221" target="_blank" rel="noopener">Fabric Community · TMDL Gallery</a> <span class="c">(comunidad)</span></li></ul></div><div class="grp"><h3>PBIR</h3><ul><li>PBIR preview: <a href="https://powerbi.microsoft.com/blog/power-bi-enhanced-report-format-pbir-in-power-bi-desktop-developer-mode-preview" target="_blank" rel="noopener">powerbi.microsoft.com/blog/power-bi-enhanced-report-format-pbir-in-power-bi-desktop-developer-mode-preview</a></li><li>PBIR por defecto: <a href="https://powerbi.microsoft.com/blog/pbir-will-become-the-default-power-bi-report-format-get-ready-for-the-transition" target="_blank" rel="noopener">powerbi.microsoft.com/blog/pbir-will-become-the-default-power-bi-report-format-get-ready-for-the-transition</a></li></ul></div></div><div><div class="grp"><h3>PBIP</h3><ul><li>PBIP semantic model folder: <a href="https://learn.microsoft.com/power-bi/developer/projects/projects-dataset" target="_blank" rel="noopener">learn.microsoft.com/power-bi/developer/projects/projects-dataset</a></li><li>Projects overview: <a href="https://learn.microsoft.com/power-bi/developer/projects/projects-overview" target="_blank" rel="noopener">learn.microsoft.com/power-bi/developer/projects/projects-overview</a></li><li>Developer mode (release plan, 14 jun 2023): <a href="https://learn.microsoft.com/power-platform/release-plan/2023wave1/power-bi/power-bi-desktop-developer-mode" target="_blank" rel="noopener">learn.microsoft.com/power-platform/release-plan/2023wave1/power-bi/power-bi-desktop-developer-mode</a></li><li>GA developer mode (MC1465770, 1 sep 2026): <a href="https://mc.merill.net/message/MC1465770" target="_blank" rel="noopener">mc.merill.net/message/MC1465770</a></li></ul></div></div></div>
 </section>
 
-<section class="slide" data-sec="4">
+<section class="slide" data-sec="5">
   <div class="eyebrow">Referencias · 3 de 3</div>
   <h2 style="font-size:34px;margin-bottom:18px">Fuentes: MCP y herramientas</h2>
   <div class="srcgrid"><div><div class="grp"><h3>MCP de modelado</h3><ul><li>Modeling MCP: <a href="https://github.com/microsoft/powerbi-modeling-mcp" target="_blank" rel="noopener">github.com/microsoft/powerbi-modeling-mcp</a></li><li>Visión general de MCP servers: <a href="https://learn.microsoft.com/power-bi/developer/mcp/mcp-servers-overview" target="_blank" rel="noopener">learn.microsoft.com/power-bi/developer/mcp/mcp-servers-overview</a></li><li>Anuncio en Ignite: <a href="https://powerbi.microsoft.com/blog/bringing-context-aware-intelligence-to-power-bi" target="_blank" rel="noopener">powerbi.microsoft.com/blog/bringing-context-aware-intelligence-to-power-bi</a></li></ul></div></div><div><div class="grp"><h3>Herramientas externas</h3><ul><li>Tabular Editor 2 vs 3: <a href="https://docs.tabulareditor.com" target="_blank" rel="noopener">docs.tabulareditor.com</a> y <a href="https://tabulareditor.com/what-is-tabular-editor" target="_blank" rel="noopener">tabulareditor.com/what-is-tabular-editor</a></li><li>Herramientas en Power BI (SQLBI): <a href="https://sqlbi.com/articles/tools-in-power-bi" target="_blank" rel="noopener">sqlbi.com/articles/tools-in-power-bi</a></li><li>Measure Killer: Brunner BI (comunidad Fabric) y <a href="https://wingetgui.com/apps/BrunnerBI-MeasureKiller" target="_blank" rel="noopener">wingetgui.com/apps/BrunnerBI-MeasureKiller</a></li><li>Herramientas externas e integración con Desktop: sqlbi.com (artículo sobre herramientas de desarrollo tabular)</li></ul></div></div></div>
@@ -528,7 +569,7 @@ ul.pts li.sub{margin-bottom:2px}
 
 <script>
 (function(){
-  var secs=[["Origen","TMSL y PBIX"],["TMDL","Texto legible"],["PBIP","Proyecto en carpetas"],["IA","MCP y agentes"],["Fuentes","Referencias"]];
+  var secs=[["Origen","TMSL y PBIX"],["TMDL","Texto legible"],["PBIP","Proyecto en carpetas"],["IA","MCP y agentes"],["Evaluación","Pon a prueba"],["Fuentes","Referencias"]];
   var nav=document.getElementById("nav");
   secs.forEach(function(s,i){
     var d=document.createElement("div");d.className="tab";
@@ -566,7 +607,7 @@ ul.pts li.sub{margin-bottom:2px}
     render();
   }
   document.addEventListener("click",function(e){
-    if(e.target.closest("a,button,.copybox")) return;
+    if(e.target.closest("a,button,.copybox,#evalSlide")) return;
     if(String(window.getSelection&&window.getSelection())) return;
     next();
   });
@@ -588,6 +629,87 @@ ul.pts li.sub{margin-bottom:2px}
   });
   var h=parseInt(location.hash.slice(1),10); if(h>=1&&h<=slides.length) si=h-1;
   render();
+})();
+</script>
+<script>
+(function(){
+  var QUESTIONS=[
+    {q:"¿Qué es TOM?",opts:["El protocolo para publicar reportes en el servicio","El formato de archivo del proyecto PBIP","Una biblioteca .NET para crear y modificar modelos tabulares por programación"],correct:2},
+    {q:"¿Cuál es la ventaja clave de TMDL frente a TMSL?",opts:["Es texto legible, un archivo por objeto, pensado para Git y para que la IA lo edite","Es un formato binario más liviano","Elimina la necesidad de relaciones en el modelo"],correct:0},
+    {q:"¿Qué significa PBIP?",opts:["Power BI Package","Power BI Pipeline","Power BI Project"],correct:2},
+    {q:"¿Qué guarda específicamente el formato PBIR?",opts:["Las credenciales de conexión a los orígenes de datos","El reporte: páginas, visuales y marcadores, en JSON","El modelo de datos (tablas y medidas)"],correct:1},
+    {q:"¿Para qué sirve el \"Power BI Desktop Bridge\"?",opts:["Para editar medidas DAX directamente","Para conectar Power BI a bases de datos en la nube","Para que un agente de IA recargue el reporte y tome capturas, sin que el usuario reabra el archivo"],correct:2},
+    {q:"¿En qué se especializa el servidor MCP de modelado y qué puede editar?",opts:["Tablas, relaciones, medidas y validación de DAX — pero no páginas ni visuales del reporte","Únicamente el formato visual de los gráficos","Las conexiones a orígenes de datos en la nube"],correct:0},
+    {q:"¿En qué tipo de archivo se guarda el formato PBIR?",opts:["Archivos binarios .pbix","Archivos JSON (uno por página, visual y marcador)","Archivos de texto plano .txt"],correct:1},
+    {q:"Antes de que existiera el MCP de modelado, ¿cómo era la relación entre la IA y el modelo de Power BI?",opts:["La IA era solo un chat: no conocía el modelo ni podía leerlo o modificarlo directamente","La IA ya podía editar relaciones y medidas automáticamente","La IA solo podía trabajar con archivos .pbix, nunca con PBIP"],correct:0},
+    {q:"¿Qué contiene internamente un archivo .pbix?",opts:["Solo el modelo de datos, nada más","DataModel (binario), Report/Layout (JSON) y DataMashup (Power Query), entre otras partes","Únicamente un archivo de texto con las medidas DAX"],correct:1},
+    {q:"En el taller vimos en vivo la vista TMDL dentro de Power BI Desktop. ¿Qué permite hacer esa vista?",opts:["Ver y editar el modelo como texto legible (TMDL), directamente dentro de Power BI Desktop","Conectarse a internet para sincronizar el modelo","Sustituir por completo al editor de Power Query"],correct:0}
+  ];
+  var LETTERS=["A","B","C"];
+  var view=document.getElementById("qview");
+  if(!view) return;
+  var qi=0;
+  var answers=QUESTIONS.map(function(){return null});
+
+  function renderQuestion(){
+    var item=QUESTIONS[qi];
+    var answeredCount=answers.filter(function(a){return a!==null}).length;
+    var pct=Math.round((qi)/QUESTIONS.length*100);
+    var html='<div class="qhead"><span class="qcount">Pregunta '+(qi+1)+' / '+QUESTIONS.length+'</span><div class="qbar"><i style="width:'+pct+'%"></i></div><span class="qcount">'+answeredCount+' / '+QUESTIONS.length+' respondidas</span></div>';
+    html+='<div class="qtext">'+item.q+'</div>';
+    html+='<div class="opts">';
+    item.opts.forEach(function(opt,i){
+      var picked=answers[qi]===i?" picked":"";
+      html+='<button type="button" class="qopt'+picked+'" data-i="'+i+'"><span class="ql">'+LETTERS[i]+'</span><span class="qtxt">'+opt+'</span></button>';
+    });
+    html+='</div><div class="qnav"><button type="button" class="qprev'+(qi>0?" show":"")+'" id="qprev">← Pregunta anterior</button><button type="button" class="qnext'+(answers[qi]!==null?" show":"")+'" id="qnext">'+(qi===QUESTIONS.length-1?"Ver resultado":"Siguiente pregunta")+' →</button></div>';
+    view.innerHTML=html;
+    var btns=[].slice.call(view.querySelectorAll(".qopt"));
+    btns.forEach(function(b){
+      b.addEventListener("click",function(e){
+        e.stopPropagation();
+        answers[qi]=+b.dataset.i;
+        btns.forEach(function(x){x.classList.toggle("picked",+x.dataset.i===answers[qi])});
+        document.getElementById("qnext").classList.add("show");
+      });
+    });
+    document.getElementById("qprev").addEventListener("click",function(e){
+      e.stopPropagation();
+      if(qi>0){qi--;renderQuestion();}
+    });
+    document.getElementById("qnext").addEventListener("click",function(e){
+      e.stopPropagation();
+      if(answers[qi]===null) return;
+      if(qi<QUESTIONS.length-1){qi++;renderQuestion();}
+      else{renderResult();}
+    });
+  }
+
+  function band(s){
+    if(s>=18) return ["🏆","¡Impresionante! Te llevaste el taller de punta a punta. Ya puedes contarle a otros cómo la IA se conecta al modelo de Power BI."];
+    if(s>=14) return ["🌟","¡Muy buen trabajo! Te quedó clarísima la idea principal. Un repaso rápido de la grabación en YouTube y lo tienes 100% dominado."];
+    if(s>=10) return ["💪","¡Vas bien encaminado! Dale una vuelta a la grabación en YouTube para afirmar los puntos que se te escaparon — se ve mucho más claro la segunda vez."];
+    return ["🚀","No te desanimes, esto se aprende viéndolo las veces que haga falta. Dale play de nuevo a la grabación en YouTube y vas a ver cómo todo empieza a encajar."];
+  }
+
+  function renderResult(){
+    var score=answers.reduce(function(acc,a,k){return acc+(a===QUESTIONS[k].correct?2:0)},0);
+    var b=band(score);
+    var html='<div class="qresult">';
+    html+='<div style="font-size:40px">'+b[0]+'</div>';
+    html+='<div class="score">'+score+'</div>';
+    html+='<div class="outof">de 20 puntos</div>';
+    html+='<div class="msg">'+b[1]+'</div>';
+    html+='<button type="button" class="qretry" id="qretry">↻ Volver a intentar</button>';
+    html+='</div>';
+    view.innerHTML=html;
+    document.getElementById("qretry").addEventListener("click",function(e){
+      e.stopPropagation();
+      qi=0;answers=QUESTIONS.map(function(){return null});renderQuestion();
+    });
+  }
+
+  renderQuestion();
 })();
 </script>
 </body>
